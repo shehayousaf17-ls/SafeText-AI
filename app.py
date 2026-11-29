@@ -234,36 +234,15 @@ if "history" not in st.session_state:
 # =====================================================
 
 def is_bullying_label(label):
-
     label = str(label).strip().lower()
-
     non_bullying_labels = [
-        "not_cyberbullying",
-        "not cyberbullying",
-        "non-cyberbullying",
-        "non cyberbullying",
-        "nonbullying",
-        "not bullying",
-        "0",
-        "false"
+        "not_cyberbullying", "not cyberbullying", "non-cyberbullying",
+        "non cyberbullying", "nonbullying", "not bullying", "0", "false"
     ]
-
-    if label in non_bullying_labels:
-
-        return False
-
-    if label in [
-        "1",
-        "true",
-        "bullying",
-        "cyberbullying"
-    ]:
-
-        return True
-
-    return "cyberbullying" in label
-
-
+    # Every class except "not cyberbullying" (age, ethnicity, gender,
+    # religion, other_cyberbullying) counts as bullying
+    return label not in non_bullying_labels
+    
 def predict_text(text):
 
     prediction = model.predict([text])[0]
